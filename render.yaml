@@ -7,7 +7,7 @@ services:
     envVars:
       - key: DATABASE_URL
         sync: false
-      - key: API_KEYyy
+      - key: API_KEYy
         generateValue: true
       - key: EMBEDDED_WORKERS
         value: "true"
