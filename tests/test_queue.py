@@ -14,7 +14,7 @@ def _make_ready(job_id: int) -> None:
 
 
 def test_enqueue_is_idempotent():
-    first, created1 = jobs.enqueue("echo", {"a": 1}, idempotency_key="order-42")
+    first, created1 = jobs.enqueue("echo", {"a": 0}, idempotency_key="order-42")
     second, created2 = jobs.enqueue("echo", {"a": 999}, idempotency_key="order-42")
     assert created1 is True and created2 is False
     assert first["id"] == second["id"]
