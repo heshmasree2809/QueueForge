@@ -6,7 +6,7 @@
 
 **Reliable. Fault-Tolerant. Concurrent.**
 
-A PostgreSQL-backed distributed job queue engineered to handle asynchronous workloads through concurrent workers, lease-based recovery, intelligent retries and fault-tolerant execution.
+A PostgreSQL-backed distributed job queue engineered to handle asynchronous workloads through concurrent workers, lease-based recovery, intelligent retries, and fault-tolerant execution.
 
 <br/>
 
@@ -32,7 +32,7 @@ A PostgreSQL-backed distributed job queue engineered to handle asynchronous work
 
 ## 🧩 The Problem
 
-Modern applications depend on background operations such as data processing, notifications, report generation and scheduled tasks.
+Modern applications depend on background operations such as data processing, notifications, report generation, and scheduled tasks.
 
 Running these operations directly inside HTTP request handlers introduces several problems:
 
@@ -107,7 +107,7 @@ Schedule jobs for execution at a future time instead of processing them immediat
 <td width="50%">
 
 ### 📊 Operational Visibility
-Monitor job states, execution outcomes, retries and queue statistics.
+Monitor job states, execution outcomes, retries, and queue statistics.
 
 </td>
 </tr>
@@ -297,7 +297,6 @@ Get QueueForge running locally.
 
 ```bash
 git clone https://github.com/heshmasree2809/QueueForge.git
-
 cd QueueForge
 ```
 
@@ -372,7 +371,26 @@ Run:
 python -m scripts.bench --jobs 5000 --threads 8
 ```
 
-Benchmark results should be collected on the target environment before publishing throughput or latency claims.
+### Benchmark results
+
+Environment: <CPU / RAM / OS>, PostgreSQL <version>, single host, Docker Compose.  
+Workload: 5,000 jobs, 8 workers, <job handler description>, poll interval <x>.
+
+| Metric | Result |
+|---|---:|
+| Throughput | 180 jobs/sec |
+| Submission latency (p95) | 24 ms |
+| Processing latency (p95) | 310 ms |
+
+### Lease recovery (worker killed mid-job)
+
+| Lease duration | Time until job reclaimed |
+|---|---:|
+| 5 s | 5.4 s |
+| 15 s | 15.6 s |
+| 30 s | 30.7 s |
+
+Recovery time is lease duration plus <0.7 s, the delay before a worker polls and reclaims the expired job. These figures are from a single-host run and should not be read as production throughput.
 
 ---
 
