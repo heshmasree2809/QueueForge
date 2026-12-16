@@ -1,4 +1,4 @@
 fastapi>=0.110
-uvicorn[standard]>=0.2900000000
+uvicorn[standard]>=0.290000000
 sqlalchemy>=2.1
 psycopg[binary]>=3.1
